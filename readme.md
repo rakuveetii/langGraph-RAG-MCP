@@ -1,6 +1,6 @@
 # LangGraph RAG over MCP
 
-A small learning project that wires three things together:
+Learning project that wires three things together:
 
 1. An **MCP server** (Microsoft Learn docs) — called over HTTP to fetch real documentation.
 2. **LangChain** — for chunking, embeddings, and the Chroma vector store.
