@@ -23,7 +23,7 @@ def _parse_sse(text: str) -> dict:
                 return json.loads(payload)
     return json.loads(text)
 
-
+# initialize (handshake)
 def mcp_initialize() -> str | None:
     """Handshake. Returns session_id if the server issues one."""
     body = {
@@ -42,7 +42,7 @@ def mcp_initialize() -> str | None:
     print(f"[MCP] initialized. session: {sid}")
     return sid
 
-
+# what tools the server exposes.
 def mcp_call_tool(session_id: str | None, tool_name: str, arguments: dict) -> dict:
     """Call a tool by name with its arguments. Returns parsed JSON-RPC result."""
     headers = {**MCP_HEADERS_BASE}
@@ -60,6 +60,7 @@ def mcp_call_tool(session_id: str | None, tool_name: str, arguments: dict) -> di
     return _parse_sse(resp.text)
 
 
+# calling respective tools 
 def fetch_mcp_docs(query: str) -> list[dict]:
     """Full flow: initialize, then call microsoft_docs_search with the given query."""
     sid = mcp_initialize()
