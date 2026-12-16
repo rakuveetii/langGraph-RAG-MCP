@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+requests
+langchain
+langchain-core
+langchain-openai
+langchain-chroma
+langchain-text-splitters
+langgraph
+chromadb
