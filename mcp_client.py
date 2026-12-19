@@ -8,8 +8,6 @@ MCP_HEADERS_BASE = {
 }
 
 
-
-
 def _parse_sse(text: str) -> dict:
     """
     MCP streamable_http responses come as Server-Sent Events (SSE).

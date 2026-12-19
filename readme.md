@@ -1,3 +1,7 @@
+# Goal
+
+Connect to a public MCP server (Microsoft Learn), access its documentation on demand, and build a complete RAG pipeline using LangChain and LangGraph frameworks — wiring MCP, retrieval, embeddings, vector search, and LLM generation into one end-to-end flow exposed through a FastAPI endpoint.
+
 # LangGraph RAG over MCP
 
 Learning project that wires three things together:
@@ -6,9 +10,6 @@ Learning project that wires three things together:
 2. **LangChain** — for chunking, embeddings, and the Chroma vector store.
 3. **LangGraph** — to orchestrate the RAG flow as a state machine.
 4. A **FastAPI** endpoint — so you can ask questions from Postman.
-
-The point isn't the Azure docs. The point is to see how MCP, LangChain, and
-LangGraph actually fit together in one end-to-end flow.
 
 
 ## How it works at a glance
@@ -106,7 +107,7 @@ response.result.structuredContent.results
 - Chunk with `RecursiveCharacterTextSplitter(chunk_size, chunk_overlap)`.
   Recursive = it splits on paragraphs first, then sentences, then words,
   so chunks rarely break mid-sentence.
-- Embed with `OpenAIEmbeddings(model="text-embedding-3-small")`. Use the
+- Embed with `GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")`. Use the
   **same** embedding model for docs and for queries later, or the vectors
   live in different spaces and similarity search is meaningless.
 - Store in `Chroma.from_documents(chunks, embedding, collection_name)`.
@@ -160,7 +161,7 @@ reuses the already-built vector store and compiled graph.
 POST /ask
 Content-Type: application/json
 
-{ "question": "How do I deploy a Python Azure Function?" }
+{ "question": "..." }
 ```
 
 Response:
@@ -198,7 +199,7 @@ the graph — without touching the others.
 
    ```
    pip install fastapi uvicorn requests
-   pip install langchain langchain-core langchain-openai \
+   pip install langchain langchain-core langchain_google_genai \
                langchain-chroma langchain-text-splitters langgraph chromadb
    ```
 
@@ -217,7 +218,7 @@ the graph — without touching the others.
    POST http://localhost:8000/ask
    Content-Type: application/json
 
-   { "question": "How do I deploy a Python Azure Function?" }
+   { "question": "How to create Azure AI Search?" }
    ```
 
 
@@ -225,10 +226,9 @@ the graph — without touching the others.
 
 - **No retry / grading loop.** If retrieved chunks aren't relevant, the
   LLM just gets whatever came back. Level 2 would add a grader node and
-  a conditional edge that loops back and rewrites the query.
+  a conditional edge that loops back and rewrites the query for more relevant answers.
 - **No conversation memory.** Each `POST /ask` is independent. Level 3
   would add a checkpointer (e.g. `MemorySaver`) and a `thread_id` so
   follow-up questions remember context.
 - **No reranking, hybrid search, or query rewriting.** Plain vector
-  similarity on a small Chroma index. Good enough to see the flow,
-  not what you'd ship.
+  similarity on a small Chroma index. 
