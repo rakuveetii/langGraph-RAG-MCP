@@ -230,5 +230,5 @@ the graph — without touching the others.
 - **No conversation memory.** Each `POST /ask` is independent. Level 3
   would add a checkpointer (e.g. `MemorySaver`) and a `thread_id` so
   follow-up questions remember context.
-- **No reranking, hybrid search, or query rewriting.** Plain vector
+- **No hybrid search, or query rewriting.** Plain vector
   similarity on a small Chroma index. 
